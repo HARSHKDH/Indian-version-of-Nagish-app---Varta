@@ -12,6 +12,9 @@
         const CSRF_TOKEN = "{{ csrf_token }}";
         const USER_DATA = {{ user_data|safe }};
         const INITIAL_MESSAGES = {{ messages_data|safe }};
+        const INITIAL_QUICK_RESPONSES = {{ quick_responses_data|safe }};
+        const INITIAL_EMERGENCY_CONTACTS = {{ emergency_contacts_data|safe }};
+        const TODAY_MESSAGES = {{ today_messages }};
     </script>
     
     <script>
@@ -113,16 +116,51 @@
                     <span class="text-sm font-medium text-gray-700">Translate From</span>
                 </div>
                 <select id="source-language" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
-                    <option value="en">English</option>
-                    <option value="hi">Hindi</option>
-                    <option value="bn">Bengali</option>
-                    <option value="ta">Tamil</option>
-                    <option value="te">Telugu</option>
-                    <option value="mr">Marathi</option>
-                    <option value="gu">Gujarati</option>
-                    <option value="kn">Kannada</option>
-                    <option value="ml">Malayalam</option>
-                    <option value="pa">Punjabi</option>
+                    <optgroup label="Indian Languages">
+                        <option value="en">English</option>
+                        <option value="hi">Hindi</option>
+                        <option value="bn">Bengali (Bangla)</option>
+                        <option value="ta">Tamil</option>
+                        <option value="te">Telugu</option>
+                        <option value="mr">Marathi</option>
+                        <option value="gu">Gujarati</option>
+                        <option value="kn">Kannada</option>
+                        <option value="ml">Malayalam</option>
+                        <option value="pa">Punjabi</option>
+                        <option value="ur">Urdu</option>
+                        <option value="or">Odia (Oriya)</option>
+                        <option value="as">Assamese</option>
+                        <option value="ne">Nepali</option>
+                        <option value="si">Sinhala</option>
+                        <option value="sd">Sindhi</option>
+                        <option value="ks">Kashmiri</option>
+                        <option value="mai">Maithili</option>
+                        <option value="sa">Sanskrit</option>
+                        <option value="jw">Javanese</option>
+                        <option value="su">Sundanese</option>
+                    </optgroup>
+                    <optgroup label="World Languages">
+                        <option value="ar">Arabic</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                        <option value="es">Spanish</option>
+                        <option value="it">Italian</option>
+                        <option value="pt">Portuguese</option>
+                        <option value="ru">Russian</option>
+                        <option value="zh">Chinese (Mandarin)</option>
+                        <option value="yue">Cantonese</option>
+                        <option value="ja">Japanese</option>
+                        <option value="ko">Korean</option>
+                        <option value="ms">Malay</option>
+                        <option value="id">Indonesian</option>
+                        <option value="sw">Swahili</option>
+                        <option value="tr">Turkish</option>
+                        <option value="vi">Vietnamese</option>
+                        <option value="tl">Filipino</option>
+                        <option value="th">Thai</option>
+                        <option value="my">Burmese (Myanmar)</option>
+                        <option value="km">Khmer</option>
+                    </optgroup>
                 </select>
                 
                 <div class="flex justify-center">
@@ -133,16 +171,51 @@
                     <span class="text-sm font-medium text-gray-700">Translate To</span>
                 </div>
                 <select id="target-language" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
-                    <option value="hi">Hindi</option>
-                    <option value="en">English</option>
-                    <option value="bn">Bengali</option>
-                    <option value="ta">Tamil</option>
-                    <option value="te">Telugu</option>
-                    <option value="mr">Marathi</option>
-                    <option value="gu">Gujarati</option>
-                    <option value="kn">Kannada</option>
-                    <option value="ml">Malayalam</option>
-                    <option value="pa">Punjabi</option>
+                    <optgroup label="Indian Languages">
+                        <option value="hi">Hindi</option>
+                        <option value="en">English</option>
+                        <option value="bn">Bengali (Bangla)</option>
+                        <option value="ta">Tamil</option>
+                        <option value="te">Telugu</option>
+                        <option value="mr">Marathi</option>
+                        <option value="gu">Gujarati</option>
+                        <option value="kn">Kannada</option>
+                        <option value="ml">Malayalam</option>
+                        <option value="pa">Punjabi</option>
+                        <option value="ur">Urdu</option>
+                        <option value="or">Odia (Oriya)</option>
+                        <option value="as">Assamese</option>
+                        <option value="ne">Nepali</option>
+                        <option value="si">Sinhala</option>
+                        <option value="sd">Sindhi</option>
+                        <option value="ks">Kashmiri</option>
+                        <option value="mai">Maithili</option>
+                        <option value="sa">Sanskrit</option>
+                        <option value="jw">Javanese</option>
+                        <option value="su">Sundanese</option>
+                    </optgroup>
+                    <optgroup label="World Languages">
+                        <option value="ar">Arabic</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                        <option value="es">Spanish</option>
+                        <option value="it">Italian</option>
+                        <option value="pt">Portuguese</option>
+                        <option value="ru">Russian</option>
+                        <option value="zh">Chinese (Mandarin)</option>
+                        <option value="yue">Cantonese</option>
+                        <option value="ja">Japanese</option>
+                        <option value="ko">Korean</option>
+                        <option value="ms">Malay</option>
+                        <option value="id">Indonesian</option>
+                        <option value="sw">Swahili</option>
+                        <option value="tr">Turkish</option>
+                        <option value="vi">Vietnamese</option>
+                        <option value="tl">Filipino</option>
+                        <option value="th">Thai</option>
+                        <option value="my">Burmese (Myanmar)</option>
+                        <option value="km">Khmer</option>
+                    </optgroup>
                 </select>
             </div>
         </div>
@@ -214,12 +287,12 @@
                 <h3 class="font-semibold text-gray-800 mb-3">Today's Activity</h3>
                 <div class="grid grid-cols-2 gap-3">
                     <div class="bg-primary-50 rounded-xl p-3">
-                        <p class="text-xs text-primary-700">Conversations</p>
-                        <p class="text-lg font-bold text-primary-800">12</p>
+                        <p class="text-xs text-primary-700">Messages</p>
+                        <p class="text-lg font-bold text-primary-800" id="stat-today">{{ today_messages }}</p>
                     </div>
                     <div class="bg-accent-50 rounded-xl p-3">
-                        <p class="text-xs text-accent-700">Messages</p>
-                        <p class="text-lg font-bold text-accent-800">47</p>
+                        <p class="text-xs text-accent-700">Quick Saves</p>
+                        <p class="text-lg font-bold text-accent-800" id="stat-qr">0</p>
                     </div>
                 </div>
             </div>
@@ -419,20 +492,30 @@
                                     <h2 class="text-2xl font-bold text-gray-900">Conversation History</h2>
                                     <p class="text-gray-600">Review your past conversations</p>
                                 </div>
-                                <div class="flex gap-2">
-                                    <button id="filter-history" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg transition flex items-center">
-                                        <i class="fas fa-filter mr-2"></i>Filter
-                                    </button>
-                                    <button id="search-history" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg transition flex items-center">
-                                        <i class="fas fa-search mr-2"></i>Search
+                                <div class="flex gap-2 items-center">
+                                    <div class="relative">
+                                        <input id="history-search-input" type="text" placeholder="Search messages..." class="pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                                        <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                                    </div>
+                                    <select id="history-filter-type" class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                                        <option value="all">All Types</option>
+                                        <option value="text">Text</option>
+                                        <option value="speech">Speech</option>
+                                        <option value="quick_response">Quick Response</option>
+                                    </select>
+                                    <button id="clear-history-btn" class="bg-red-50 hover:bg-red-100 text-red-600 px-3 py-2 rounded-lg transition flex items-center text-sm">
+                                        <i class="fas fa-trash mr-1"></i>Clear All
                                     </button>
                                 </div>
                             </div>
                         </div>
                         
                         <div class="flex-1 p-6 overflow-y-auto">
-                            <div class="space-y-4" id="conversation-history-list">
+                            <div class="space-y-2" id="conversation-history-list">
                                 <!-- Conversation history will be populated here -->
+                            </div>
+                            <div id="history-load-more" class="hidden text-center mt-4">
+                                <button class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg text-sm" onclick="loadMoreHistory()">Load more</button>
                             </div>
                         </div>
                     </div>
@@ -470,31 +553,101 @@
                                     <div>
                                         <label class="block text-sm font-medium text-gray-700 mb-1">Source Language</label>
                                         <select id="settings-source-language" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
-                                            <option value="en">English</option>
-                                            <option value="hi">Hindi</option>
-                                            <option value="bn">Bengali</option>
-                                            <option value="ta">Tamil</option>
-                                            <option value="te">Telugu</option>
-                                            <option value="mr">Marathi</option>
-                                            <option value="gu">Gujarati</option>
-                                            <option value="kn">Kannada</option>
-                                            <option value="ml">Malayalam</option>
-                                            <option value="pa">Punjabi</option>
+                                            <optgroup label="Indian Languages">
+                                                <option value="en">English</option>
+                                                <option value="hi">Hindi</option>
+                                                <option value="bn">Bengali (Bangla)</option>
+                                                <option value="ta">Tamil</option>
+                                                <option value="te">Telugu</option>
+                                                <option value="mr">Marathi</option>
+                                                <option value="gu">Gujarati</option>
+                                                <option value="kn">Kannada</option>
+                                                <option value="ml">Malayalam</option>
+                                                <option value="pa">Punjabi</option>
+                                                <option value="ur">Urdu</option>
+                                                <option value="or">Odia (Oriya)</option>
+                                                <option value="as">Assamese</option>
+                                                <option value="ne">Nepali</option>
+                                                <option value="si">Sinhala</option>
+                                                <option value="sd">Sindhi</option>
+                                                <option value="ks">Kashmiri</option>
+                                                <option value="mai">Maithili</option>
+                                                <option value="sa">Sanskrit</option>
+                                                <option value="jw">Javanese</option>
+                                                <option value="su">Sundanese</option>
+                                            </optgroup>
+                                            <optgroup label="World Languages">
+                                                <option value="ar">Arabic</option>
+                                                <option value="fr">French</option>
+                                                <option value="de">German</option>
+                                                <option value="es">Spanish</option>
+                                                <option value="it">Italian</option>
+                                                <option value="pt">Portuguese</option>
+                                                <option value="ru">Russian</option>
+                                                <option value="zh">Chinese (Mandarin)</option>
+                                                <option value="yue">Cantonese</option>
+                                                <option value="ja">Japanese</option>
+                                                <option value="ko">Korean</option>
+                                                <option value="ms">Malay</option>
+                                                <option value="id">Indonesian</option>
+                                                <option value="sw">Swahili</option>
+                                                <option value="tr">Turkish</option>
+                                                <option value="vi">Vietnamese</option>
+                                                <option value="tl">Filipino</option>
+                                                <option value="th">Thai</option>
+                                                <option value="my">Burmese (Myanmar)</option>
+                                                <option value="km">Khmer</option>
+                                            </optgroup>
                                         </select>
                                     </div>
                                     <div>
                                         <label class="block text-sm font-medium text-gray-700 mb-1">Target Language</label>
                                         <select id="settings-target-language" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
-                                            <option value="en">English</option>
-                                            <option value="hi">Hindi</option>
-                                            <option value="bn">Bengali</option>
-                                            <option value="ta">Tamil</option>
-                                            <option value="te">Telugu</option>
-                                            <option value="mr">Marathi</option>
-                                            <option value="gu">Gujarati</option>
-                                            <option value="kn">Kannada</option>
-                                            <option value="ml">Malayalam</option>
-                                            <option value="pa">Punjabi</option>
+                                            <optgroup label="Indian Languages">
+                                                <option value="en">English</option>
+                                                <option value="hi">Hindi</option>
+                                                <option value="bn">Bengali (Bangla)</option>
+                                                <option value="ta">Tamil</option>
+                                                <option value="te">Telugu</option>
+                                                <option value="mr">Marathi</option>
+                                                <option value="gu">Gujarati</option>
+                                                <option value="kn">Kannada</option>
+                                                <option value="ml">Malayalam</option>
+                                                <option value="pa">Punjabi</option>
+                                                <option value="ur">Urdu</option>
+                                                <option value="or">Odia (Oriya)</option>
+                                                <option value="as">Assamese</option>
+                                                <option value="ne">Nepali</option>
+                                                <option value="si">Sinhala</option>
+                                                <option value="sd">Sindhi</option>
+                                                <option value="ks">Kashmiri</option>
+                                                <option value="mai">Maithili</option>
+                                                <option value="sa">Sanskrit</option>
+                                                <option value="jw">Javanese</option>
+                                                <option value="su">Sundanese</option>
+                                            </optgroup>
+                                            <optgroup label="World Languages">
+                                                <option value="ar">Arabic</option>
+                                                <option value="fr">French</option>
+                                                <option value="de">German</option>
+                                                <option value="es">Spanish</option>
+                                                <option value="it">Italian</option>
+                                                <option value="pt">Portuguese</option>
+                                                <option value="ru">Russian</option>
+                                                <option value="zh">Chinese (Mandarin)</option>
+                                                <option value="yue">Cantonese</option>
+                                                <option value="ja">Japanese</option>
+                                                <option value="ko">Korean</option>
+                                                <option value="ms">Malay</option>
+                                                <option value="id">Indonesian</option>
+                                                <option value="sw">Swahili</option>
+                                                <option value="tr">Turkish</option>
+                                                <option value="vi">Vietnamese</option>
+                                                <option value="tl">Filipino</option>
+                                                <option value="th">Thai</option>
+                                                <option value="my">Burmese (Myanmar)</option>
+                                                <option value="km">Khmer</option>
+                                            </optgroup>
                                         </select>
                                     </div>
                                 </div>
@@ -551,23 +704,29 @@
                             </div>
 
                             <!-- Privacy -->
-                            <div class="space-y-3">
-                                <h3 class="font-semibold text-gray-800">Privacy & Security</h3>
+                             <div class="space-y-3">
+                                <h3 class="font-semibold text-gray-800">Privacy &amp; Security</h3>
                                 <div class="flex gap-2">
                                     <button id="clear-history" class="px-4 py-2 bg-red-500 text-white rounded-xl hover:bg-red-600 shadow">Clear Chat History</button>
                                     <button id="export-data" class="px-4 py-2 bg-primary-500 text-white rounded-xl hover:bg-primary-600 shadow">Export Data</button>
                                 </div>
                             </div>
 
+                            <!-- Save Settings -->
+                            <div class="pt-4 border-t border-gray-100">
+                                <button id="save-settings-btn" class="gradient-bg hover:opacity-90 text-white px-6 py-2 rounded-xl shadow-lg font-semibold flex items-center gap-2">
+                                    <i class="fas fa-save"></i> Save All Settings
+                                </button>
+                            </div>
+
                             <!-- About -->
                             <div class="space-y-3">
                                 <h3 class="font-semibold text-gray-800">About</h3>
                                 <p class="text-gray-600">Varta - Real-time multilingual conversation app.</p>
-                                <p class="text-gray-500 text-sm">Version 1.0.0</p>
+                                <p class="text-gray-500 text-sm">Version 2.0.0</p>
                             </div>
                         </div>
                     </div>
-                </div>
             </div>
             
             <!-- Quick Responses Panel -->
@@ -670,76 +829,121 @@
         </div>
     </div>
 
+    <!-- Custom Confirm Modal -->
+    <div id="custom-confirm-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="dashboard-card w-full max-w-sm mx-4">
+            <div class="p-6">
+                <div class="flex items-center mb-4">
+                    <div id="confirm-icon" class="w-10 h-10 rounded-full flex items-center justify-center mr-3 bg-red-100">
+                        <i id="confirm-icon-inner" class="fas fa-exclamation-triangle text-red-500"></i>
+                    </div>
+                    <h3 id="confirm-title" class="text-lg font-bold text-gray-900">Confirm Action</h3>
+                </div>
+                <p id="confirm-message" class="text-gray-600">Are you sure?</p>
+            </div>
+            <div class="p-4 border-t border-gray-100 flex justify-end gap-3">
+                <button id="confirm-cancel-btn" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">Cancel</button>
+                <button id="confirm-ok-btn" class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600">Confirm</button>
+            </div>
+        </div>
+    </div>
+
 <script>
-    // State management - Updated with real user data
+    // State management — data loaded from Django backend
+    const _ud = USER_DATA || {};
+    const _s = (_ud.settings || {});
     const state = {
         isListening: false,
         currentTranscript: "",
         messages: INITIAL_MESSAGES || [],
         textInput: "",
-        speakingEnabled: true,
+        speakingEnabled: _s.auto_speak !== undefined ? _s.auto_speak : true,
         participants: ["You"],
         currentSpeaker: "You",
         showQuickResponses: false,
-        conversationTitle: "",
         isRecognitionSupported: false,
-        sourceLanguage: "en",
-        targetLanguage: "hi",
-        user: USER_DATA || {
-            id: 1,
-            name: "Aarav Kumar",
-            email: "aarav.kumar@example.com",
-            language: 'en-US',
-            accessibility_settings: {
-                auto_speak: true,
-                speech_rate: 1.0
-            }
+        sourceLanguage: _s.source_language || "en",
+        targetLanguage: _s.target_language || "hi",
+        historyPage: 1,
+        historyTotal: 0,
+        historySearchTerm: "",
+        historyFilterType: "all",
+        user: {
+            id: _ud.id || 1,
+            name: _ud.name || _ud.username || "User",
+            email: _ud.email || "",
+            username: _ud.username || "user",
         },
-        quickResponses: [
-            { id: 1, text: "Hello, how are you?", frequency_used: 12, category: "Greetings" },
-            { id: 2, text: "Thank you for your help.", frequency_used: 8, category: "Gratitude" },
-            { id: 3, text: "I'm sorry, I didn't understand that.", frequency_used: 5, category: "Clarification" },
-            { id: 4, text: "Could you please repeat that?", frequency_used: 7, category: "Clarification" },
-            { id: 5, text: "Yes, I agree.", frequency_used: 6, category: "Agreement" },
-            { id: 6, text: "I need medical assistance.", frequency_used: 3, category: "Emergency" },
-        ],
-        emergencyContacts: [
-            { id: 1, name: "Emergency Services", phone: "112", type: "Emergency Services" },
-            { id: 2, name: "Medical Emergency", phone: "108", type: "Medical" },
-            { id: 3, name: "Police", phone: "100", type: "Police" },
-            { id: 4, name: "Fire Department", phone: "101", type: "Fire Department" },
-            { id: 5, name: "Aarav Kumar (Brother)", phone: "+91 98765 43210", type: "Personal" },
-        ],
-        conversationHistory: [
-            { id: 1, contact: "Sunita Kapoor", languagePair: "English → Hindi", messageCount: 12, lastMessage: "Hello, how are you? I need some help with...", timestamp: "2 hours ago" },
-            { id: 2, contact: "Rajesh Kumar", languagePair: "Hindi → English", messageCount: 8, lastMessage: "Thank you for your assistance yesterday...", timestamp: "5 hours ago" },
-            { id: 3, contact: "Priya Mehta", languagePair: "Tamil → English", messageCount: 15, lastMessage: "Can you help me find the nearest hospital?", timestamp: "Yesterday" },
-            { id: 4, contact: "Anil Sharma", languagePair: "Bengali → Hindi", messageCount: 6, lastMessage: "Where is the nearest pharmacy?", timestamp: "2 days ago" },
-        ],
+        quickResponses: (INITIAL_QUICK_RESPONSES || []),
+        emergencyContacts: (INITIAL_EMERGENCY_CONTACTS || []),
         currentPage: 'conversation',
         settings: {
-            autoSpeak: true,
-            speechRate: 1.0,
-            showOriginal: true,
-            fontSize: 'text-base',
-            messageAlerts: true,
-            speechAlerts: true,
-            sourceLanguage: 'en',
-            targetLanguage: 'hi'
+            autoSpeak: _s.auto_speak !== undefined ? _s.auto_speak : true,
+            speechRate: _s.speech_rate || 1.0,
+            showOriginal: _s.show_original !== undefined ? _s.show_original : true,
+            fontSize: _s.font_size || 'text-base',
+            messageAlerts: _s.message_alerts !== undefined ? _s.message_alerts : true,
+            speechAlerts: _s.speech_alerts !== undefined ? _s.speech_alerts : true,
+            sourceLanguage: _s.source_language || 'en',
+            targetLanguage: _s.target_language || 'hi',
         }
     };
 
-    // Language mapping
+    // Language display names
     const languageMap = {
+        // Indian Subcontinent
         'en': 'English', 'hi': 'Hindi', 'bn': 'Bengali', 'ta': 'Tamil', 'te': 'Telugu',
-        'mr': 'Marathi', 'gu': 'Gujarati', 'kn': 'Kannada', 'ml': 'Malayalam', 'pa': 'Punjabi'
+        'mr': 'Marathi', 'gu': 'Gujarati', 'kn': 'Kannada', 'ml': 'Malayalam', 'pa': 'Punjabi',
+        'ur': 'Urdu', 'or': 'Odia', 'as': 'Assamese', 'ne': 'Nepali', 'si': 'Sinhala',
+        'sd': 'Sindhi', 'ks': 'Kashmiri', 'mai': 'Maithili', 'sa': 'Sanskrit',
+        'jw': 'Javanese', 'su': 'Sundanese',
+        // World
+        'ar': 'Arabic', 'fr': 'French', 'de': 'German', 'es': 'Spanish', 'it': 'Italian',
+        'pt': 'Portuguese', 'ru': 'Russian', 'zh': 'Chinese (Mandarin)', 'yue': 'Cantonese',
+        'ja': 'Japanese', 'ko': 'Korean', 'ms': 'Malay', 'id': 'Indonesian',
+        'sw': 'Swahili', 'tr': 'Turkish', 'vi': 'Vietnamese', 'tl': 'Filipino',
+        'th': 'Thai', 'my': 'Burmese', 'km': 'Khmer'
     };
-    
-    // BCP 47 language codes map for Speech APIs
+
+    // BCP-47 language codes for Web Speech API & browser TTS
     const languageCodeMap = {
         'en': 'en-US', 'hi': 'hi-IN', 'bn': 'bn-IN', 'ta': 'ta-IN', 'te': 'te-IN',
-        'mr': 'mr-IN', 'gu': 'gu-IN', 'kn': 'kn-IN', 'ml': 'ml-IN', 'pa': 'pa-IN'
+        'mr': 'mr-IN', 'gu': 'gu-IN', 'kn': 'kn-IN', 'ml': 'ml-IN', 'pa': 'pa-IN',
+        'ur': 'ur-PK', 'or': 'hi-IN', 'as': 'hi-IN', 'ne': 'ne-NP', 'si': 'si-LK',
+        'sd': 'hi-IN', 'ks': 'hi-IN', 'mai': 'hi-IN', 'sa': 'hi-IN',
+        'jw': 'jv-ID', 'su': 'su-ID',
+        'ar': 'ar-SA', 'fr': 'fr-FR', 'de': 'de-DE', 'es': 'es-ES', 'it': 'it-IT',
+        'pt': 'pt-BR', 'ru': 'ru-RU', 'zh': 'zh-CN', 'yue': 'zh-HK',
+        'ja': 'ja-JP', 'ko': 'ko-KR', 'ms': 'ms-MY', 'id': 'id-ID',
+        'sw': 'sw-KE', 'tr': 'tr-TR', 'vi': 'vi-VN', 'tl': 'fil-PH',
+        'th': 'th-TH', 'my': 'my-MM', 'km': 'km-KH'
     };
+
+    // gTTS-compatible codes (from gtts.lang.tts_langs() — confirmed)
+    const gttsCodeMap = {
+        'en': 'en', 'hi': 'hi', 'bn': 'bn', 'ta': 'ta', 'te': 'te',
+        'mr': 'mr', 'gu': 'gu', 'kn': 'kn', 'ml': 'ml', 'pa': 'pa',
+        'ur': 'ur', 'or': 'hi', 'as': 'hi', 'ne': 'ne', 'si': 'si',
+        'sd': 'hi', 'ks': 'hi', /* Kashmiri: fallback to Hindi in gTTS */
+        'mai': 'hi', /* Maithili: fallback to Hindi in gTTS */
+        'sa': 'hi', /* Sanskrit: fallback to Hindi */
+        'jw': 'jw', 'su': 'su',
+        'ar': 'ar', 'fr': 'fr', 'de': 'de', 'es': 'es', 'it': 'it',
+        'pt': 'pt', 'ru': 'ru', 'zh': 'zh-CN', 'yue': 'yue',
+        'ja': 'ja', 'ko': 'ko', 'ms': 'ms', 'id': 'id',
+        'sw': 'sw', 'tr': 'tr', 'vi': 'vi', 'tl': 'tl',
+        'th': 'th', 'my': 'my', 'km': 'km'
+    };
+
+    // Helper: get full BCP-47 code
+    function getBCP47(shortCode) {
+        return languageCodeMap[shortCode] || shortCode;
+    }
+
+    // Helper: get gTTS-compatible code
+    function getGTTSCode(shortCode) {
+        return gttsCodeMap[shortCode] || shortCode;
+    }
 
     // DOM Elements
     const elements = {
@@ -818,9 +1022,17 @@
         emergencyContactsList: document.getElementById('emergency-contacts-list'),
         
         // History elements
-        filterHistory: document.getElementById('filter-history'),
-        searchHistory: document.getElementById('search-history'),
-        conversationHistoryList: document.getElementById('conversation-history-list')
+        conversationHistoryList: document.getElementById('conversation-history-list'),
+        historySearchInput: document.getElementById('history-search-input'),
+        historyFilterType: document.getElementById('history-filter-type'),
+        clearHistoryBtn: document.getElementById('clear-history-btn'),
+        historyLoadMore: document.getElementById('history-load-more'),
+        saveSettingsBtn: document.getElementById('save-settings-btn'),
+        confirmModal: document.getElementById('custom-confirm-modal'),
+        confirmTitle: document.getElementById('confirm-title'),
+        confirmMessage: document.getElementById('confirm-message'),
+        confirmOkBtn: document.getElementById('confirm-ok-btn'),
+        confirmCancelBtn: document.getElementById('confirm-cancel-btn'),
     };
 
     // ============================
@@ -833,52 +1045,46 @@
     }
 
     // Real translation using Django backend
-    async function translateText(text, targetLang) {
+    async function translateText(text, targetLang, sourceLangOverride) {
         try {
-            const response = await fetch(`/translate-text/?text=${encodeURIComponent(text)}&target=${targetLang}`, {
-                headers: {
-                    'X-CSRFToken': getCSRFToken()
-                }
-            });
-            if (!response.ok) {
-                throw new Error('Translation failed');
-            }
+            // Use user's selected source language when provided (more reliable than auto-detect)
+            const sourceParam = sourceLangOverride ? `&source=${sourceLangOverride}` : '';
+            const response = await fetch(
+                `/translate-text/?text=${encodeURIComponent(text)}&target=${targetLang}${sourceParam}`,
+                { headers: { 'X-CSRFToken': getCSRFToken() } }
+            );
+            if (!response.ok) throw new Error('Translation failed');
             const data = await response.json();
             return {
-                translatedText: data.translated_text,
-                sourceLang: data.source_lang
+                translatedText: data.translated_text || text,
+                sourceLang: data.source_lang || sourceLangOverride || state.sourceLanguage
             };
         } catch (error) {
             console.error('Translation error:', error);
-            // Fallback to simulated translation
-            return {
-                translatedText: simulateTranslation(text, state.sourceLanguage, targetLang),
-                sourceLang: state.sourceLanguage
-            };
+            return { translatedText: text, sourceLang: sourceLangOverride || state.sourceLanguage };
         }
     }
 
-    // Real text-to-speech using Django backend
+    // Text-to-speech: tries gTTS backend first, falls back to browser Web Speech API
     async function textToSpeech(text, lang) {
-        if (!state.speakingEnabled) return;
-        
+        if (!state.speakingEnabled || !text || !text.trim()) return;
+        const gttsLang = getGTTSCode(lang);
+        const bcp47 = getBCP47(lang);
         try {
-            const response = await fetch(`/text-to-speech/?text=${encodeURIComponent(text)}&lang=${lang}`);
-            if (!response.ok) {
-                throw new Error('TTS failed');
-            }
-            
-            // Create blob from response and play it
+            const response = await fetch(
+                `/text-to-speech/?text=${encodeURIComponent(text)}&lang=${encodeURIComponent(gttsLang)}`
+            );
+            if (!response.ok) throw new Error('gTTS failed');
             const audioBlob = await response.blob();
             const audioUrl = URL.createObjectURL(audioBlob);
-            
             elements.ttsAudio.src = audioUrl;
-            elements.ttsAudio.play().catch(e => console.error('Audio play failed:', e));
-            
+            await elements.ttsAudio.play().catch(e => {
+                console.warn('Audio play failed, falling back to Web Speech:', e);
+                speakText(text, bcp47);
+            });
         } catch (error) {
-            console.error('TTS error:', error);
-            // Fallback to browser TTS
-            speakText(text, lang);
+            console.warn('TTS backend error, using Web Speech fallback:', error);
+            speakText(text, bcp47);
         }
     }
 
@@ -893,7 +1099,7 @@
         
         // Save to database via AJAX
         try {
-            const response = await fetch('/save-conversation/', {
+            const response = await fetch('/api/conversation/save/', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -920,7 +1126,7 @@
         state.messages.unshift({ ...message, id: message.id || Date.now() });
         renderMessages();
         
-        // Use real TTS
+        // Use real TTS — always use the full BCP-47 code
         if (state.speakingEnabled && message.translatedMessage) {
             const textToSpeak = message.speaker === "You" ? message.translatedMessage : message.message;
             const langToSpeak = message.speaker === "You" ? state.targetLanguage : (message.sourceLanguage || state.sourceLanguage);
@@ -932,8 +1138,68 @@
     // SPEECH RECOGNITION & TTS
     // ============================
 
+    // Re-create the speech recognition engine whenever the source language changes
+    function rebuildRecognition() {
+        if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) return;
+        const wasListening = state.isListening;
+        if (recognition) {
+            try { recognition.abort(); } catch (e) {}
+        }
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        recognition = new SpeechRecognition();
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        recognition.lang = getBCP47(state.sourceLanguage);
+        recognition.onstart = () => { state.isListening = true; updateListeningUI(); showNotification(`Listening in ${languageMap[state.sourceLanguage] || state.sourceLanguage}...`); };
+        recognition.onend = () => {
+            if (state.isListening) {
+                try { recognition.start(); } catch (e) { state.isListening = false; updateListeningUI(); }
+            } else { state.isListening = false; updateListeningUI(); }
+        };
+        recognition.onerror = (event) => {
+            console.error('Speech recognition error:', event.error);
+            if (event.error === 'not-allowed') {
+                showNotification('Microphone access denied. Please allow mic access.', 'error');
+            } else if (event.error === 'language-not-supported') {
+                showNotification(`Language not supported by your browser for STT. Try English.`, 'error');
+            } else {
+                showNotification('Speech error: ' + event.error, 'error');
+            }
+            state.isListening = false;
+            updateListeningUI();
+        };
+        recognition.onresult = async (event) => {
+            let finalTranscript = '';
+            let interimTranscript = '';
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+                if (event.results[i].isFinal) finalTranscript += event.results[i][0].transcript;
+                else interimTranscript += event.results[i][0].transcript;
+            }
+            if (finalTranscript.trim()) {
+                // Pass the selected source language to avoid wrong auto-detection
+                const translation = await translateText(finalTranscript, state.targetLanguage, state.sourceLanguage);
+                addMessage({
+                    speaker: state.currentSpeaker,
+                    message: finalTranscript,
+                    translatedMessage: translation.translatedText,
+                    sourceLanguage: state.sourceLanguage,
+                    type: 'speech',
+                    timestamp: new Date().toISOString()
+                });
+                state.currentTranscript = '';
+                updateTranscriptionUI();
+            } else {
+                state.currentTranscript = interimTranscript;
+                updateTranscriptionUI();
+            }
+        };
+        if (wasListening) {
+            try { recognition.start(); } catch (e) { console.error('Recognition start error:', e); }
+        }
+    }
+
     let recognition = null;
-    
+
     function initializeSpeechRecognition() {
         if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
             state.isRecognitionSupported = false;
@@ -942,92 +1208,32 @@
             elements.toggleListening.classList.add('opacity-50', 'cursor-not-allowed');
             return;
         }
-        
         state.isRecognitionSupported = true;
-        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-        recognition = new SpeechRecognition();
-        
-        recognition.continuous = true;
-        recognition.interimResults = true;
-        recognition.lang = languageCodeMap[state.sourceLanguage] || 'en-US';
-        
-        recognition.onstart = () => {
-            state.isListening = true;
-            updateListeningUI();
-            showNotification('Speech recognition started');
-        };
-        
-        recognition.onend = () => {
-            if (state.isListening) {
-                try {
-                   recognition.start();
-                } catch (e) {
-                   console.error("Recognition restart failed", e);
-                   state.isListening = false;
-                   updateListeningUI();
-                }
-            } else {
-                state.isListening = false;
-                updateListeningUI();
-            }
-        };
-        
-        recognition.onerror = (event) => {
-            console.error("Speech recognition error:", event.error);
-            state.isListening = false;
-            updateListeningUI();
-            showNotification('Speech recognition error: ' + event.error);
-        };
-        
-        recognition.onresult = async (event) => {
-            let finalTranscript = '';
-            let interimTranscript = '';
-
-            for (let i = event.resultIndex; i < event.results.length; i++) {
-                if (event.results[i].isFinal) {
-                    finalTranscript += event.results[i][0].transcript;
-                } else {
-                    interimTranscript += event.results[i][0].transcript;
-                }
-            }
-
-            if (finalTranscript.trim()) {
-                // Use real translation API
-                const translation = await translateText(finalTranscript, state.targetLanguage);
-                
-                addMessage({
-                    speaker: state.currentSpeaker,
-                    message: finalTranscript,
-                    translatedMessage: translation.translatedText,
-                    sourceLanguage: translation.sourceLang,
-                    type: "speech",
-                    timestamp: new Date().toISOString()
-                });
-                state.currentTranscript = "";
-                updateTranscriptionUI();
-            } else {
-                state.currentTranscript = interimTranscript;
-                updateTranscriptionUI();
-            }
-        };
+        rebuildRecognition();
     }
 
-    // Browser fallback TTS
-    function speakText(text, lang) {
+    // Browser fallback TTS — always use full BCP-47 codes
+    function speakText(text, bcp47Lang) {
         if (!state.speakingEnabled || !('speechSynthesis' in window)) return;
-        
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = lang;
-        
-        const voices = window.speechSynthesis.getVoices();
-        const voice = voices.find(v => v.lang === lang || v.lang.startsWith(lang.split('-')[0]));
-        if (voice) {
-            utterance.voice = voice;
+        utterance.lang = bcp47Lang;
+        // Wait for voices to load if needed
+        const trySpeak = () => {
+            const voices = window.speechSynthesis.getVoices();
+            const voice = voices.find(v => v.lang === bcp47Lang)
+                || voices.find(v => v.lang.startsWith(bcp47Lang.split('-')[0]))
+                || null;
+            if (voice) utterance.voice = voice;
+            utterance.rate = state.settings.speechRate || 1.0;
+            utterance.volume = 1.0;
+            window.speechSynthesis.speak(utterance);
+        };
+        if (window.speechSynthesis.getVoices().length === 0) {
+            window.speechSynthesis.onvoiceschanged = trySpeak;
+        } else {
+            trySpeak();
         }
-        
-        utterance.rate = state.user.accessibility_settings.speech_rate || 1.0;
-        window.speechSynthesis.speak(utterance);
     }
 
     // Simulated translation fallback
@@ -1197,7 +1403,7 @@
         } else if (state.currentPage === 'emergency') {
             renderEmergencyContacts();
         } else if (state.currentPage === 'history') {
-            renderConversationHistory();
+            loadHistory(true);
         }
     }
 
@@ -1309,12 +1515,7 @@
             state.sourceLanguage = e.target.value;
             state.settings.sourceLanguage = e.target.value;
             updateTranslationUI();
-            if (recognition) {
-                recognition.lang = languageCodeMap[state.sourceLanguage];
-                if (state.isListening) {
-                    recognition.stop();
-                }
-            }
+            rebuildRecognition(); // recreate recognizer with new language
         });
         
         elements.targetLanguage.addEventListener('change', (e) => {
@@ -1587,91 +1788,69 @@
             elements.newResponseCategory.value = 'Greetings';
         });
 
-        // Save response
-        elements.saveResponse.addEventListener('click', () => {
+        // Save response — persists to backend
+        elements.saveResponse.addEventListener('click', async () => {
             const text = elements.newResponseText.value.trim();
             const category = elements.newResponseCategory.value;
-            
-            if (!text) {
-                alert('Please enter a response text');
-                return;
-            }
-            
-            const newResponse = {
-                id: Date.now(),
-                text: text,
-                category: category,
-                frequency_used: 0
-            };
-            
-            state.quickResponses.push(newResponse);
-            renderQuickResponsesGrid();
-            renderQuickResponsesList();
-            elements.addResponseModal.classList.add('hidden');
-            elements.newResponseText.value = '';
-            elements.newResponseCategory.value = 'Greetings';
-            
-            showNotification('Quick response added successfully');
+            if (!text) { showNotification('Please enter a response text', 'error'); return; }
+            try {
+                const res = await fetch('/api/quick-responses/create/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCSRFToken() },
+                    body: JSON.stringify({ phrase: text, category: category, language: state.sourceLanguage })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    state.quickResponses.push({ id: data.id, text: data.text, category: data.category, frequency_used: 0 });
+                    renderQuickResponsesGrid(); renderQuickResponsesList();
+                    elements.addResponseModal.classList.add('hidden');
+                    elements.newResponseText.value = ''; elements.newResponseCategory.value = 'Greetings';
+                    updateQRStat();
+                    showNotification('Quick response saved!');
+                }
+            } catch (e) { showNotification('Failed to save response', 'error'); }
         });
 
-        // Use quick response from grid
-        elements.quickResponsesGrid.addEventListener('click', (e) => {
+        // Use/Delete quick response from grid
+        elements.quickResponsesGrid.addEventListener('click', async (e) => {
             const useBtn = e.target.closest('.use-response');
             if (useBtn) {
                 const id = parseInt(useBtn.dataset.id);
                 const response = state.quickResponses.find(r => r.id === id);
                 if (response) {
-                    // Update frequency
                     response.frequency_used += 1;
-                    
-                    // Add to conversation
-                    addMessage({
-                        speaker: "You", 
-                        message: response.text, 
-                        type: "quick_response",
-                        timestamp: new Date().toISOString()
-                    });
-                    
-                    // If on quick responses page, update the display
-                    if (state.currentPage === 'quick-responses') {
-                        renderQuickResponsesGrid();
-                    }
-                    
+                    fetch(`/api/quick-responses/increment/${id}/`, { method: 'POST', headers: { 'X-CSRFToken': getCSRFToken() } });
+                    addMessage({ speaker: "You", message: response.text, type: "quick_response", timestamp: new Date().toISOString() });
+                    state.currentPage === 'quick-responses' && renderQuickResponsesGrid();
                     showNotification('Quick response sent');
                 }
             }
-            
-            // Delete quick response
             const deleteBtn = e.target.closest('.delete-response');
             if (deleteBtn) {
                 const id = parseInt(deleteBtn.dataset.id);
-                if (confirm('Are you sure you want to delete this quick response?')) {
-                    state.quickResponses = state.quickResponses.filter(r => r.id !== id);
-                    renderQuickResponsesGrid();
-                    renderQuickResponsesList();
-                    showNotification('Quick response deleted');
-                }
+                showConfirm('Delete Quick Response', 'Remove this quick response permanently?', async () => {
+                    const res = await fetch(`/api/quick-responses/delete/${id}/`, { method: 'POST', headers: { 'X-CSRFToken': getCSRFToken() } });
+                    const data = await res.json();
+                    if (data.success) {
+                        state.quickResponses = state.quickResponses.filter(r => r.id !== id);
+                        renderQuickResponsesGrid(); renderQuickResponsesList(); updateQRStat();
+                        showNotification('Quick response deleted');
+                    }
+                });
             }
         });
 
         // Use quick response from panel
-        elements.quickResponsesList.addEventListener('click', (e) => {
-            const quickResponseEl = e.target.closest('.quick-response');
-            if (quickResponseEl) {
-                const id = parseInt(quickResponseEl.dataset.id);
+        elements.quickResponsesList.addEventListener('click', async (e) => {
+            const qrEl = e.target.closest('.quick-response');
+            if (qrEl) {
+                const id = parseInt(qrEl.dataset.id);
                 const response = state.quickResponses.find(r => r.id === id);
                 if (response) {
-                    // Update frequency
                     response.frequency_used += 1;
-                    
-                    addMessage({
-                        speaker: "You", 
-                        message: response.text, 
-                        type: "quick_response",
-                        timestamp: new Date().toISOString()
-                    });
+                    fetch(`/api/quick-responses/increment/${id}/`, { method: 'POST', headers: { 'X-CSRFToken': getCSRFToken() } });
+                    addMessage({ speaker: "You", message: response.text, type: "quick_response", timestamp: new Date().toISOString() });
                     toggleQuickResponses();
-                    
                     showNotification('Quick response sent');
                 }
             }
@@ -1681,271 +1860,299 @@
     // Emergency Contacts Functions
     function renderEmergencyContacts() {
         if (state.emergencyContacts.length === 0) {
-            elements.emergencyContactsList.innerHTML = `
-                <div class="text-center py-10">
-                    <i class="fas fa-ambulance text-5xl mb-4 text-gray-300"></i>
-                    <p class="text-xl text-gray-500">No emergency contacts yet</p>
-                    <p class="text-gray-400 mt-2">Add your first emergency contact to get started</p>
-                </div>`;
+            elements.emergencyContactsList.innerHTML = `<div class="text-center py-10"><i class="fas fa-ambulance text-5xl mb-4 text-gray-300"></i><p class="text-xl text-gray-500">No emergency contacts yet</p><p class="text-gray-400 mt-2">Add your first emergency contact to get started</p></div>`;
             return;
         }
-        
-        // Group contacts by type
         const contactsByType = {};
-        state.emergencyContacts.forEach(contact => {
-            if (!contactsByType[contact.type]) {
-                contactsByType[contact.type] = [];
-            }
-            contactsByType[contact.type].push(contact);
-        });
-        
+        state.emergencyContacts.forEach(c => { if (!contactsByType[c.type]) contactsByType[c.type] = []; contactsByType[c.type].push(c); });
+        const colorMap = { 'Emergency Services': ['bg-red-50','border-red-200','text-red-800'], 'Medical': ['bg-blue-50','border-blue-200','text-blue-800'], 'Police': ['bg-indigo-50','border-indigo-200','text-indigo-800'], 'Fire Department': ['bg-orange-50','border-orange-200','text-orange-800'], 'Personal': ['bg-green-50','border-green-200','text-green-800'] };
         let html = '';
         Object.keys(contactsByType).forEach(type => {
-            html += `<div class="mb-6">
-                <h3 class="font-semibold text-gray-800 mb-3">${type}</h3>
-                <div class="space-y-3">`;
-            
-            contactsByType[type].forEach(contact => {
-                let bgColor = 'bg-red-50';
-                let borderColor = 'border-red-200';
-                let textColor = 'text-red-800';
-                
-                if (type === 'Medical') {
-                    bgColor = 'bg-blue-50';
-                    borderColor = 'border-blue-200';
-                    textColor = 'text-blue-800';
-                } else if (type === 'Police') {
-                    bgColor = 'bg-indigo-50';
-                    borderColor = 'border-indigo-200';
-                    textColor = 'text-indigo-800';
-                } else if (type === 'Fire Department') {
-                    bgColor = 'bg-orange-50';
-                    borderColor = 'border-orange-200';
-                    textColor = 'text-orange-800';
-                } else if (type === 'Personal') {
-                    bgColor = 'bg-green-50';
-                    borderColor = 'border-green-200';
-                    textColor = 'text-green-800';
-                }
-                
-                html += `
-                <div class="${bgColor} border ${borderColor} rounded-xl p-4 emergency-contact" data-id="${contact.id}">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center">
-                            <i class="fas ${getContactIcon(contact.type)} ${textColor} text-xl mr-3"></i>
-                            <div>
-                                <h3 class="font-bold ${textColor}">${contact.name}</h3>
-                                <p class="${textColor}">${contact.phone}</p>
-                            </div>
-                        </div>
-                        <div class="flex gap-2">
-                            <button class="text-gray-400 hover:text-primary-500 call-contact" data-phone="${contact.phone}">
-                                <i class="fas fa-phone"></i>
-                            </button>
-                            <button class="text-gray-400 hover:text-red-500 delete-contact" data-id="${contact.id}">
-                                <i class="fas fa-trash"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>`;
+            const [bg, border, text] = colorMap[type] || ['bg-gray-50','border-gray-200','text-gray-800'];
+            html += `<div class="mb-6"><h3 class="font-semibold text-gray-800 mb-3">${type}</h3><div class="space-y-3">`;
+            contactsByType[type].forEach(c => {
+                html += `<div class="${bg} border ${border} rounded-xl p-4"><div class="flex items-center justify-between"><div class="flex items-center"><i class="fas ${getContactIcon(c.type)} ${text} text-xl mr-3"></i><div><h3 class="font-bold ${text}">${c.name}</h3><p class="${text} font-medium">${c.phone}</p></div></div><div class="flex gap-3"><a href="tel:${c.phone}" class="text-gray-400 hover:text-primary-500" title="Call"><i class="fas fa-phone"></i></a><button class="text-gray-400 hover:text-red-500 delete-contact" data-id="${c.id}" title="Delete"><i class="fas fa-trash"></i></button></div></div></div>`;
             });
-            
             html += `</div></div>`;
         });
-        
         elements.emergencyContactsList.innerHTML = html;
     }
 
     function getContactIcon(type) {
-        switch(type) {
-            case 'Emergency Services': return 'fa-ambulance';
-            case 'Medical': return 'fa-hospital';
-            case 'Police': return 'fa-shield-alt';
-            case 'Fire Department': return 'fa-fire-extinguisher';
-            case 'Personal': return 'fa-user';
-            default: return 'fa-phone';
-        }
+        const icons = { 'Emergency Services': 'fa-ambulance', 'Medical': 'fa-hospital', 'Police': 'fa-shield-alt', 'Fire Department': 'fa-fire-extinguisher', 'Personal': 'fa-user' };
+        return icons[type] || 'fa-phone';
     }
 
     function setupEmergencyContactsEventListeners() {
-        // Add emergency contact
-        elements.addEmergencyContact.addEventListener('click', () => {
-            elements.addContactModal.classList.remove('hidden');
-        });
-
-        // Cancel add contact
+        elements.addEmergencyContact.addEventListener('click', () => elements.addContactModal.classList.remove('hidden'));
         elements.cancelAddContact.addEventListener('click', () => {
             elements.addContactModal.classList.add('hidden');
-            elements.newContactName.value = '';
-            elements.newContactPhone.value = '';
-            elements.newContactType.value = 'Emergency Services';
+            elements.newContactName.value = ''; elements.newContactPhone.value = ''; elements.newContactType.value = 'Emergency Services';
         });
-
-        // Save contact
-        elements.saveContact.addEventListener('click', () => {
+        elements.saveContact.addEventListener('click', async () => {
             const name = elements.newContactName.value.trim();
             const phone = elements.newContactPhone.value.trim();
             const type = elements.newContactType.value;
-            
-            if (!name || !phone) {
-                alert('Please fill in all fields');
-                return;
-            }
-            
-            const newContact = {
-                id: Date.now(),
-                name: name,
-                phone: phone,
-                type: type
-            };
-            
-            state.emergencyContacts.push(newContact);
-            renderEmergencyContacts();
-            elements.addContactModal.classList.add('hidden');
-            elements.newContactName.value = '';
-            elements.newContactPhone.value = '';
-            elements.newContactType.value = 'Emergency Services';
-            
-            showNotification('Emergency contact added successfully');
-        });
-
-        // Emergency contacts actions
-        elements.emergencyContactsList.addEventListener('click', (e) => {
-            // Call contact
-            const callBtn = e.target.closest('.call-contact');
-            if (callBtn) {
-                const phone = callBtn.dataset.phone;
-                if (confirm(`Call ${phone}?`)) {
-                    // In a real app, this would initiate a phone call
-                    showNotification(`Calling ${phone}...`);
-                    // Simulate call
-                    setTimeout(() => {
-                        showNotification(`Call to ${phone} completed`);
-                    }, 2000);
+            if (!name || !phone) { showNotification('Please fill in all fields', 'error'); return; }
+            try {
+                const res = await fetch('/api/emergency-contacts/create/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCSRFToken() },
+                    body: JSON.stringify({ name, phone, type })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    state.emergencyContacts.push({ id: data.id, name: data.name, phone: data.phone, type: data.type });
+                    renderEmergencyContacts();
+                    elements.addContactModal.classList.add('hidden');
+                    elements.newContactName.value = ''; elements.newContactPhone.value = ''; elements.newContactType.value = 'Emergency Services';
+                    showNotification('Emergency contact saved!');
                 }
-            }
-            
-            // Delete contact
+            } catch (e) { showNotification('Failed to save contact', 'error'); }
+        });
+        elements.emergencyContactsList.addEventListener('click', async (e) => {
             const deleteBtn = e.target.closest('.delete-contact');
             if (deleteBtn) {
                 const id = parseInt(deleteBtn.dataset.id);
-                if (confirm('Are you sure you want to delete this emergency contact?')) {
-                    state.emergencyContacts = state.emergencyContacts.filter(c => c.id !== id);
-                    renderEmergencyContacts();
-                    showNotification('Emergency contact deleted');
-                }
+                showConfirm('Delete Contact', 'Remove this emergency contact permanently?', async () => {
+                    const res = await fetch(`/api/emergency-contacts/delete/${id}/`, { method: 'POST', headers: { 'X-CSRFToken': getCSRFToken() } });
+                    const data = await res.json();
+                    if (data.success) {
+                        state.emergencyContacts = state.emergencyContacts.filter(c => c.id !== id);
+                        renderEmergencyContacts(); showNotification('Contact deleted');
+                    }
+                });
             }
         });
     }
 
-    // History Functions
-    function renderConversationHistory() {
-        if (state.conversationHistory.length === 0) {
-            elements.conversationHistoryList.innerHTML = `
-                <div class="text-center py-10">
-                    <i class="fas fa-history text-5xl mb-4 text-gray-300"></i>
-                    <p class="text-xl text-gray-500">No conversation history yet</p>
-                    <p class="text-gray-400 mt-2">Start a conversation to see it here</p>
-                </div>`;
-            return;
-        }
-        
-        let html = '';
-        state.conversationHistory.forEach(conversation => {
-            html += `
-            <div class="bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition cursor-pointer conversation-history-item" data-id="${conversation.id}">
-                <div class="flex items-center justify-between mb-2">
-                    <div class="flex items-center">
-                        <div class="w-10 h-10 bg-primary-500 rounded-full flex items-center justify-center text-white font-semibold mr-3">
-                            ${conversation.contact.split(' ').map(n => n[0]).join('').toUpperCase()}
+    // ============================
+    // HISTORY — Real DB messages
+    // ============================
+    async function loadHistory(reset = false) {
+        if (reset) { state.historyPage = 1; elements.conversationHistoryList.innerHTML = ''; }
+        const search = state.historySearchTerm;
+        const filter = state.historyFilterType;
+        const url = `/api/conversation/history/?page=${state.historyPage}&per_page=20&search=${encodeURIComponent(search)}&filter=${filter}`;
+        try {
+            const res = await fetch(url);
+            const data = await res.json();
+            state.historyTotal = data.total;
+            if (reset) elements.conversationHistoryList.innerHTML = '';
+            if (data.messages.length === 0 && state.historyPage === 1) {
+                elements.conversationHistoryList.innerHTML = `<div class="text-center py-10"><i class="fas fa-history text-5xl mb-4 text-gray-300"></i><p class="text-xl text-gray-500">No messages found</p><p class="text-gray-400 mt-2">Start a conversation to see history here</p></div>`;
+            } else {
+                const typeIcon = { text: 'fa-keyboard', speech: 'fa-microphone', quick_response: 'fa-bolt' };
+                const typeBadge = { text: 'bg-blue-100 text-blue-700', speech: 'bg-green-100 text-green-700', quick_response: 'bg-purple-100 text-purple-700' };
+                data.messages.forEach(msg => {
+                    const div = document.createElement('div');
+                    div.className = 'bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition history-msg-item';
+                    div.dataset.id = msg.id;
+                    div.innerHTML = `<div class="flex items-start justify-between gap-3">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-1 flex-wrap">
+                                <span class="text-xs px-2 py-0.5 rounded-full ${typeBadge[msg.type] || 'bg-gray-100 text-gray-600'}"><i class="fas ${typeIcon[msg.type] || 'fa-comment'} mr-1"></i>${msg.type}</span>
+                                <span class="text-xs text-gray-400">${msg.source_language?.toUpperCase() || ''} → ${msg.target_language?.toUpperCase() || ''}</span>
+                                <span class="text-xs text-gray-400">${new Date(msg.timestamp).toLocaleString()}</span>
+                            </div>
+                            <p class="text-gray-800 font-medium truncate">${msg.message}</p>
+                            ${msg.translated_message ? `<p class="text-gray-500 text-sm truncate mt-0.5">${msg.translated_message}</p>` : ''}
                         </div>
-                        <div>
-                            <h3 class="font-bold text-gray-800">${conversation.contact}</h3>
-                            <p class="text-gray-600 text-sm">${conversation.languagePair} • ${conversation.messageCount} messages</p>
-                        </div>
-                    </div>
-                    <span class="text-gray-500 text-sm">${conversation.timestamp}</span>
-                </div>
-                <p class="text-gray-700">${conversation.lastMessage}</p>
-                <div class="flex justify-end gap-2 mt-3">
-                    <button class="text-primary-500 hover:text-primary-700 view-conversation" data-id="${conversation.id}">
-                        <i class="fas fa-eye mr-1"></i> View
-                    </button>
-                    <button class="text-red-500 hover:text-red-700 delete-conversation" data-id="${conversation.id}">
-                        <i class="fas fa-trash mr-1"></i> Delete
-                    </button>
-                </div>
-            </div>`;
-        });
-        
-        elements.conversationHistoryList.innerHTML = html;
+                        <button class="text-gray-300 hover:text-red-500 delete-history-item flex-shrink-0" data-id="${msg.id}"><i class="fas fa-times"></i></button>
+                    </div>`;
+                    elements.conversationHistoryList.appendChild(div);
+                });
+            }
+            const loaded = state.historyPage * 20;
+            if (loaded < state.historyTotal) {
+                elements.historyLoadMore.classList.remove('hidden');
+            } else {
+                elements.historyLoadMore.classList.add('hidden');
+            }
+        } catch (e) { console.error('History load error', e); }
     }
+
+    function loadMoreHistory() { state.historyPage++; loadHistory(false); }
 
     function setupHistoryEventListeners() {
-        // Filter history
-        elements.filterHistory.addEventListener('click', () => {
-            showNotification('Filter functionality would be implemented here');
+        let searchTimeout;
+        elements.historySearchInput && elements.historySearchInput.addEventListener('input', (e) => {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => { state.historySearchTerm = e.target.value; loadHistory(true); }, 400);
         });
-
-        // Search history
-        elements.searchHistory.addEventListener('click', () => {
-            const searchTerm = prompt('Enter search term:');
-            if (searchTerm) {
-                showNotification(`Searching for: ${searchTerm}`);
-                // In a real app, this would filter the conversation history
+        elements.historyFilterType && elements.historyFilterType.addEventListener('change', (e) => {
+            state.historyFilterType = e.target.value; loadHistory(true);
+        });
+        elements.clearHistoryBtn && elements.clearHistoryBtn.addEventListener('click', () => {
+            showConfirm('Clear All History', 'This will permanently delete all your conversation history. This cannot be undone.', async () => {
+                const res = await fetch('/api/conversation/clear/', { method: 'POST', headers: { 'X-CSRFToken': getCSRFToken() } });
+                const data = await res.json();
+                if (data.success) { state.messages = []; renderMessages(); loadHistory(true); showNotification('History cleared'); }
+            });
+        });
+        elements.conversationHistoryList.addEventListener('click', async (e) => {
+            const delBtn = e.target.closest('.delete-history-item');
+            if (delBtn) {
+                const id = parseInt(delBtn.dataset.id);
+                showConfirm('Delete Message', 'Remove this message from history?', async () => {
+                    const res = await fetch(`/api/conversation/delete/${id}/`, { method: 'POST', headers: { 'X-CSRFToken': getCSRFToken() } });
+                    const data = await res.json();
+                    if (data.success) { delBtn.closest('.history-msg-item').remove(); showNotification('Message deleted'); }
+                });
             }
         });
+    }
 
-        // History item actions
-        elements.conversationHistoryList.addEventListener('click', (e) => {
-            // View conversation
-            const viewBtn = e.target.closest('.view-conversation');
-            if (viewBtn) {
-                const id = parseInt(viewBtn.dataset.id);
-                showNotification(`Viewing conversation ${id}`);
-                // In a real app, this would load the conversation
-            }
-            
-            // Delete conversation
-            const deleteBtn = e.target.closest('.delete-conversation');
-            if (deleteBtn) {
-                const id = parseInt(deleteBtn.dataset.id);
-                if (confirm('Are you sure you want to delete this conversation?')) {
-                    state.conversationHistory = state.conversationHistory.filter(c => c.id !== id);
-                    renderConversationHistory();
-                    showNotification('Conversation deleted');
+    // ============================
+    // CUSTOM CONFIRM DIALOG
+    // ============================
+    function showConfirm(title, message, onConfirm) {
+        elements.confirmTitle.textContent = title;
+        elements.confirmMessage.textContent = message;
+        elements.confirmModal.classList.remove('hidden');
+        const handleOk = async () => {
+            elements.confirmModal.classList.add('hidden');
+            elements.confirmOkBtn.removeEventListener('click', handleOk);
+            elements.confirmCancelBtn.removeEventListener('click', handleCancel);
+            await onConfirm();
+        };
+        const handleCancel = () => {
+            elements.confirmModal.classList.add('hidden');
+            elements.confirmOkBtn.removeEventListener('click', handleOk);
+            elements.confirmCancelBtn.removeEventListener('click', handleCancel);
+        };
+        elements.confirmOkBtn.addEventListener('click', handleOk);
+        elements.confirmCancelBtn.addEventListener('click', handleCancel);
+    }
+
+    function updateQRStat() {
+        const statEl = document.getElementById('stat-qr');
+        if (statEl) statEl.textContent = state.quickResponses.length;
+    }
+
+    // Save Settings to backend
+    function setupSaveSettingsListener() {
+        if (!elements.saveSettingsBtn) return;
+        elements.saveSettingsBtn.addEventListener('click', async () => {
+            try {
+                const res = await fetch('/api/settings/update/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCSRFToken() },
+                    body: JSON.stringify({
+                        auto_speak: state.settings.autoSpeak,
+                        speech_rate: state.settings.speechRate,
+                        show_original: state.settings.showOriginal,
+                        font_size: state.settings.fontSize,
+                        message_alerts: state.settings.messageAlerts,
+                        speech_alerts: state.settings.speechAlerts,
+                        source_language: state.settings.sourceLanguage,
+                        target_language: state.settings.targetLanguage,
+                    })
+                });
+                const data = await res.json();
+                if (data.success) showNotification('Settings saved successfully!');
+            } catch (e) { showNotification('Failed to save settings', 'error'); }
+        });
+    }
+
+    // Wire profile update to backend
+    function setupProfileEventListeners() {
+        elements.updateProfile.addEventListener('click', async () => {
+            const nameParts = elements.profileName.value.trim().split(' ');
+            const firstName = nameParts[0] || '';
+            const lastName = nameParts.slice(1).join(' ');
+            const email = elements.profileEmail.value.trim();
+            if (!firstName) { showNotification('Please enter a valid name', 'error'); return; }
+            try {
+                const res = await fetch('/api/profile/update/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCSRFToken() },
+                    body: JSON.stringify({ first_name: firstName, last_name: lastName, email })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    state.user.name = data.name; state.user.email = data.email;
+                    updateUserProfile(); showNotification('Profile updated!');
                 }
-            }
+            } catch (e) { showNotification('Failed to update profile', 'error'); }
         });
+    }
+
+    // ============================
+    // CLEAR HISTORY in SETTINGS
+    // ============================
+    function setupSettingsEventListeners() {
+        elements.settingsAutoSpeak.addEventListener('change', (e) => { state.settings.autoSpeak = e.target.checked; state.speakingEnabled = e.target.checked; updateAudioUI(); });
+        elements.settingsSpeechRate.addEventListener('input', (e) => { state.settings.speechRate = parseFloat(e.target.value); state.user.accessibility_settings && (state.user.accessibility_settings.speech_rate = parseFloat(e.target.value)); elements.speechRateValue.textContent = state.settings.speechRate.toFixed(1); });
+        elements.settingsShowOriginal.addEventListener('change', (e) => { state.settings.showOriginal = e.target.checked; renderMessages(); });
+        elements.settingsFontSize.addEventListener('change', (e) => { state.settings.fontSize = e.target.value; document.querySelectorAll('.dashboard-page p, .dashboard-page span').forEach(el => { el.classList.remove('text-sm','text-base','text-lg'); el.classList.add(state.settings.fontSize); }); });
+        elements.settingsMessageAlerts.addEventListener('change', (e) => { state.settings.messageAlerts = e.target.checked; });
+        elements.settingsSpeechAlerts.addEventListener('change', (e) => { state.settings.speechAlerts = e.target.checked; });
+        elements.settingsSourceLanguage.addEventListener('change', (e) => {
+            state.settings.sourceLanguage = e.target.value;
+            state.sourceLanguage = e.target.value;
+            if (elements.sourceLanguage) elements.sourceLanguage.value = e.target.value;
+            updateTranslationUI();
+            rebuildRecognition(); // recreate recognizer with new language
+        });
+        elements.settingsTargetLanguage.addEventListener('change', (e) => {
+            state.settings.targetLanguage = e.target.value;
+            state.targetLanguage = e.target.value;
+            if (elements.targetLanguage) elements.targetLanguage.value = e.target.value;
+            updateTranslationUI();
+        });
+        elements.settingsClearHistory.addEventListener('click', () => {
+            showConfirm('Clear Chat History', 'This will permanently delete all your conversation messages. This cannot be undone.', async () => {
+                const res = await fetch('/api/conversation/clear/', { method: 'POST', headers: { 'X-CSRFToken': getCSRFToken() } });
+                const data = await res.json();
+                if (data.success) { state.messages = []; renderMessages(); showNotification('Chat history cleared'); }
+            });
+        });
+        elements.exportData.addEventListener('click', () => {
+            const dataStr = JSON.stringify({ messages: state.messages, quickResponses: state.quickResponses, emergencyContacts: state.emergencyContacts, settings: state.settings, exportDate: new Date().toISOString() }, null, 2);
+            const blob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = `varta-export-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+            showNotification('Data exported');
+        });
+    }
+
+    // Override showNotification to support error style
+    function showNotification(message, type = 'success') {
+        const existing = document.querySelectorAll('.varta-notif');
+        existing.forEach(n => n.remove());
+        const n = document.createElement('div');
+        n.className = 'varta-notif fixed top-4 right-4 px-5 py-3 rounded-xl shadow-lg z-50 fade-in flex items-center gap-2 text-white text-sm font-medium';
+        n.style.background = type === 'error' ? '#ef4444' : 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+        n.innerHTML = `<i class="fas ${type === 'error' ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i><span>${message}</span>`;
+        document.body.appendChild(n);
+        setTimeout(() => n.remove(), 3000);
     }
 
     // Initialize the application
     function init() {
-        // Load user data first
         updateUserProfile();
-        
         if ('speechSynthesis' in window) {
-            window.speechSynthesis.onvoiceschanged = () => {
-                // Pre-load voices to ensure they are available
-                window.speechSynthesis.getVoices();
-            };
+            window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
         }
-        
         initializeSpeechRecognition();
         setupEventListeners();
         renderQuickResponsesList();
         renderQuickResponsesGrid();
         renderEmergencyContacts();
-        renderConversationHistory();
         updateListeningUI();
         updateAudioUI();
         updatePageUI();
         updateTranslationUI();
-        
-        // Show welcome notification
+        setupSaveSettingsListener();
+        updateQRStat();
+        // Init language selectors to match loaded settings
+        if (elements.sourceLanguage) elements.sourceLanguage.value = state.sourceLanguage;
+        if (elements.targetLanguage) elements.targetLanguage.value = state.targetLanguage;
         setTimeout(() => {
-            showNotification(`Welcome to Varta, ${state.user.name}! Real-time speech translation is ready.`);
-        }, 1000);
+            showNotification(`Welcome back, ${state.user.name}!`);
+        }, 800);
     }
 
     document.addEventListener('DOMContentLoaded', init);
