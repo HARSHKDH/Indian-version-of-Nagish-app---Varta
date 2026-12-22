@@ -52,3 +52,25 @@ class VartaTests(TestCase):
         from Nagish.asgi import application
         self.assertIn("http", application.application_mapping)
         self.assertIn("websocket", application.application_mapping)
+
+
+    @patch("varta.views.requests.get")
+    def test_translation_quota_not_saved_as_translation(self, get):
+        self.client.force_login(self.user)
+        get.return_value.status_code = 200
+        get.return_value.json.return_value = {"responseStatus": 429, "responseData": {"translatedText": "MYMEMORY WARNING: YOU USED ALL AVAILABLE FREE TRANSLATIONS"}}
+        response = self.client.get("/translate-text/", {"text":"Hello", "source":"en", "target":"hi"})
+        self.assertEqual(response.status_code, 429)
+        self.assertNotIn("translated_text", response.json())
+
+    @patch("varta.views.requests.get")
+    def test_translation_success_and_same_language(self, get):
+        self.client.force_login(self.user)
+        get.return_value.status_code = 200
+        get.return_value.json.return_value = {"responseStatus": 200, "responseData": {"translatedText": "नमस्ते"}}
+        response = self.client.get("/translate-text/", {"text":"Hello", "source":"en", "target":"hi"})
+        self.assertEqual(response.json()["translated_text"], "नमस्ते")
+        get.reset_mock()
+        response = self.client.get("/translate-text/", {"text":"Hello", "source":"en", "target":"en"})
+        self.assertEqual(response.json()["translated_text"], "Hello")
+        get.assert_not_called()

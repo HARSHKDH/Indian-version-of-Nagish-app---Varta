@@ -1061,15 +1061,16 @@
                 `/translate-text/?text=${encodeURIComponent(text)}&target=${targetLang}${sourceParam}`,
                 { headers: { 'X-CSRFToken': getCSRFToken() } }
             );
-            if (!response.ok) throw new Error('Translation failed');
             const data = await response.json();
+            if (!response.ok || !data.translated_text) throw new Error(data.error || 'Translation unavailable');
             return {
-                translatedText: data.translated_text || text,
+                translatedText: data.translated_text,
                 sourceLang: data.source_lang || sourceLangOverride || state.sourceLanguage
             };
         } catch (error) {
             console.error('Translation error:', error);
-            return { translatedText: text, sourceLang: sourceLangOverride || state.sourceLanguage };
+            showNotification(error.message || 'Translation unavailable; original message retained.', 'error');
+            return { translatedText: '', sourceLang: sourceLangOverride || state.sourceLanguage };
         }
     }
 
@@ -1099,8 +1100,8 @@
     // Enhanced addMessage function that saves to database
     async function addMessage(message) {
         // If no translation provided, get real translation
-        if (!message.translatedMessage && message.speaker === "You") {
-            const translation = await translateText(message.message, state.targetLanguage);
+        if (message.translatedMessage === undefined && message.speaker === "You") {
+            const translation = await translateText(message.message, state.targetLanguage, state.sourceLanguage);
             message.translatedMessage = translation.translatedText;
             message.sourceLanguage = translation.sourceLang;
         }

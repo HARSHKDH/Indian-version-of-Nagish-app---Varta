@@ -194,23 +194,23 @@ def translate_text(request):
     source_mm = normalize_lang_for_mymemory(source)
     target_mm = normalize_lang_for_mymemory(target)
 
-    # MyMemory requires short ISO 639-1 codes (e.g. en, hi, zh-CN)
-    url = f"https://api.mymemory.translated.net/get?q={requests.utils.quote(text)}&langpair={source_mm}|{target_mm}"
-    
+    # No external call is needed when both languages match.
+    if source_mm.lower() == target_mm.lower():
+        return JsonResponse({"source_lang": source, "translated_text": text})
+
+    url = "https://api.mymemory.translated.net/get"
     try:
-        res = requests.get(url, timeout=8)
+        res = requests.get(url, params={"q": text, "langpair": f"{source_mm}|{target_mm}"}, timeout=8)
         data = res.json()
         translated = data.get("responseData", {}).get("translatedText", "")
-        # MyMemory sometimes returns the original text on failure
-        if not translated or translated.upper() == text.upper():
-            translated = text
-        
-        return JsonResponse({
-            "source_lang": source,
-            "translated_text": translated
-        })
-    except Exception as e:
-        return JsonResponse({"error": str(e), "source_lang": source, "translated_text": text}, status=500)
+        provider_status = str(data.get("responseStatus", res.status_code))
+        if provider_status == "429" or (isinstance(translated, str) and translated.upper().startswith("MYMEMORY WARNING")):
+            return JsonResponse({"error": "Free translation quota reached; try again later.", "source_lang": source}, status=429)
+        if res.status_code != 200 or provider_status != "200" or not isinstance(translated, str) or not translated.strip():
+            return JsonResponse({"error": "Translation service unavailable; original message retained.", "source_lang": source}, status=502)
+        return JsonResponse({"source_lang": source, "translated_text": translated})
+    except (requests.RequestException, ValueError, TypeError, AttributeError):
+        return JsonResponse({"error": "Translation service unavailable; original message retained.", "source_lang": source}, status=502)
 
 @login_required(login_url='auth')
 def text_to_speech(request):
