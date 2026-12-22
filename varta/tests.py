@@ -46,3 +46,9 @@ class VartaTests(TestCase):
         tts.side_effect = RuntimeError("provider unavailable")
         self.client.force_login(self.user)
         self.assertEqual(self.client.get("/text-to-speech/", {"text": "hello"}).status_code, 502)
+
+
+    def test_production_asgi_import(self):
+        from Nagish.asgi import application
+        self.assertIn("http", application.application_mapping)
+        self.assertIn("websocket", application.application_mapping)
