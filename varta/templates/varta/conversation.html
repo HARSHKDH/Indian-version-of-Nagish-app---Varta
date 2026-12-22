@@ -7,16 +7,24 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Add CSRF token and user data from Django -->
+    {{ user_data|json_script:"varta-user-data" }}
+    {{ messages_data|json_script:"varta-messages" }}
+    {{ quick_responses_data|json_script:"varta-responses" }}
+    {{ emergency_contacts_data|json_script:"varta-contacts" }}
     <script>
         const CSRF_TOKEN = "{{ csrf_token }}";
-        const USER_DATA = {{ user_data|safe }};
-        const INITIAL_MESSAGES = {{ messages_data|safe }};
-        const INITIAL_QUICK_RESPONSES = {{ quick_responses_data|safe }};
-        const INITIAL_EMERGENCY_CONTACTS = {{ emergency_contacts_data|safe }};
+        const USER_DATA = JSON.parse(document.getElementById("varta-user-data").textContent);
+        const INITIAL_MESSAGES = JSON.parse(document.getElementById("varta-messages").textContent);
+        const INITIAL_QUICK_RESPONSES = JSON.parse(document.getElementById("varta-responses").textContent);
+        const INITIAL_EMERGENCY_CONTACTS = JSON.parse(document.getElementById("varta-contacts").textContent);
         const TODAY_MESSAGES = {{ today_messages }};
+        function escapeHTML(value) {
+            const span = document.createElement('span');
+            span.textContent = String(value ?? '');
+            return span.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
     </script>
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -1430,14 +1438,14 @@
             <div class="fade-in mb-4 flex ${justify}">
                 <div class="max-w-[80%] ${bgColor} rounded-2xl px-4 py-3 shadow-sm message-hover transition-all">
                     <div class="flex items-center gap-2 mb-2">
-                        <span class="font-medium text-sm ${speakerColor}">${msg.speaker}</span>
+                        <span class="font-medium text-sm ${speakerColor}">${escapeHTML(msg.speaker)}</span>
                         <span class="text-xs ${timeColor}">${formatTime(msg.timestamp)}</span>
                     </div>
-                    <p class="text-lg">${msg.message}</p>
+                    <p class="text-lg">${escapeHTML(msg.message)}</p>
                     ${msg.translatedMessage && state.settings.showOriginal ? `
                         <div class="mt-2 pt-2 border-t ${borderColor}">
-                            <p class="text-sm opacity-90">${msg.translatedMessage}</p>
-                            ${msg.sourceLanguage ? `<p class="text-xs opacity-70 mt-1">Detected: ${languageMap[msg.sourceLanguage] || msg.sourceLanguage}</p>` : ''}
+                            <p class="text-sm opacity-90">${escapeHTML(msg.translatedMessage)}</p>
+                            ${msg.sourceLanguage ? `<p class="text-xs opacity-70 mt-1">Detected: ${escapeHTML(languageMap[msg.sourceLanguage] || msg.sourceLanguage)}</p>` : ''}
                         </div>
                     ` : ''}
                 </div>
@@ -1458,7 +1466,7 @@
         notification.innerHTML = `
             <div class="flex items-center">
                 <i class="fas fa-check-circle text-green-400 mr-2"></i>
-                <span>${message}</span>
+                <span>${escapeHTML(message)}</span>
             </div>
         `;
         
@@ -1717,7 +1725,7 @@
         }
         
         // Group responses by category
-        const responsesByCategory = {};
+        const responsesByCategory = Object.create(null);
         state.quickResponses.forEach(response => {
             if (!responsesByCategory[response.category]) {
                 responsesByCategory[response.category] = [];
@@ -1728,14 +1736,14 @@
         let html = '';
         Object.keys(responsesByCategory).forEach(category => {
             html += `<div class="col-span-full">
-                <h3 class="font-semibold text-gray-800 mb-3">${category}</h3>
+                <h3 class="font-semibold text-gray-800 mb-3">${escapeHTML(category)}</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">`;
             
             responsesByCategory[category].forEach(response => {
                 html += `
                 <div class="bg-white border border-gray-200 rounded-xl p-4 cursor-pointer transition-all hover:shadow-md quick-response-item" data-id="${response.id}">
                     <div class="flex justify-between items-start mb-2">
-                        <p class="text-gray-800 flex-1">${response.text}</p>
+                        <p class="text-gray-800 flex-1">${escapeHTML(response.text)}</p>
                         <button class="text-gray-400 hover:text-red-500 delete-response ml-2" data-id="${response.id}">
                             <i class="fas fa-trash"></i>
                         </button>
@@ -1768,8 +1776,8 @@
         const renderHTML = (response) => `
             <div class="bg-white border border-gray-200 rounded-xl p-3 cursor-pointer transition-all hover:shadow-md mb-2 quick-response" data-id="${response.id}">
                 <div class="flex justify-between items-start">
-                    <p class="text-gray-800 text-sm flex-1">${response.text}</p>
-                    <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full ml-2">${response.category}</span>
+                    <p class="text-gray-800 text-sm flex-1">${escapeHTML(response.text)}</p>
+                    <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full ml-2">${escapeHTML(response.category)}</span>
                 </div>
             </div>`;
         elements.quickResponsesList.innerHTML = state.quickResponses.map(renderHTML).join('');
@@ -1863,7 +1871,7 @@
             elements.emergencyContactsList.innerHTML = `<div class="text-center py-10"><i class="fas fa-ambulance text-5xl mb-4 text-gray-300"></i><p class="text-xl text-gray-500">No emergency contacts yet</p><p class="text-gray-400 mt-2">Add your first emergency contact to get started</p></div>`;
             return;
         }
-        const contactsByType = {};
+        const contactsByType = Object.create(null);
         state.emergencyContacts.forEach(c => { if (!contactsByType[c.type]) contactsByType[c.type] = []; contactsByType[c.type].push(c); });
         const colorMap = { 'Emergency Services': ['bg-red-50','border-red-200','text-red-800'], 'Medical': ['bg-blue-50','border-blue-200','text-blue-800'], 'Police': ['bg-indigo-50','border-indigo-200','text-indigo-800'], 'Fire Department': ['bg-orange-50','border-orange-200','text-orange-800'], 'Personal': ['bg-green-50','border-green-200','text-green-800'] };
         let html = '';
@@ -1871,7 +1879,7 @@
             const [bg, border, text] = colorMap[type] || ['bg-gray-50','border-gray-200','text-gray-800'];
             html += `<div class="mb-6"><h3 class="font-semibold text-gray-800 mb-3">${type}</h3><div class="space-y-3">`;
             contactsByType[type].forEach(c => {
-                html += `<div class="${bg} border ${border} rounded-xl p-4"><div class="flex items-center justify-between"><div class="flex items-center"><i class="fas ${getContactIcon(c.type)} ${text} text-xl mr-3"></i><div><h3 class="font-bold ${text}">${c.name}</h3><p class="${text} font-medium">${c.phone}</p></div></div><div class="flex gap-3"><a href="tel:${c.phone}" class="text-gray-400 hover:text-primary-500" title="Call"><i class="fas fa-phone"></i></a><button class="text-gray-400 hover:text-red-500 delete-contact" data-id="${c.id}" title="Delete"><i class="fas fa-trash"></i></button></div></div></div>`;
+                html += `<div class="${bg} border ${border} rounded-xl p-4"><div class="flex items-center justify-between"><div class="flex items-center"><i class="fas ${getContactIcon(c.type)} ${text} text-xl mr-3"></i><div><h3 class="font-bold ${text}">${escapeHTML(c.name)}</h3><p class="${text} font-medium">${escapeHTML(c.phone)}</p></div></div><div class="flex gap-3"><a href="tel:${escapeHTML(c.phone)}" class="text-gray-400 hover:text-primary-500" title="Call"><i class="fas fa-phone"></i></a><button class="text-gray-400 hover:text-red-500 delete-contact" data-id="${c.id}" title="Delete"><i class="fas fa-trash"></i></button></div></div></div>`;
             });
             html += `</div></div>`;
         });
@@ -1951,12 +1959,12 @@
                     div.innerHTML = `<div class="flex items-start justify-between gap-3">
                         <div class="flex-1 min-w-0">
                             <div class="flex items-center gap-2 mb-1 flex-wrap">
-                                <span class="text-xs px-2 py-0.5 rounded-full ${typeBadge[msg.type] || 'bg-gray-100 text-gray-600'}"><i class="fas ${typeIcon[msg.type] || 'fa-comment'} mr-1"></i>${msg.type}</span>
-                                <span class="text-xs text-gray-400">${msg.source_language?.toUpperCase() || ''} → ${msg.target_language?.toUpperCase() || ''}</span>
+                                <span class="text-xs px-2 py-0.5 rounded-full ${typeBadge[msg.type] || 'bg-gray-100 text-gray-600'}"><i class="fas ${typeIcon[msg.type] || 'fa-comment'} mr-1"></i>${escapeHTML(msg.type)}</span>
+                                <span class="text-xs text-gray-400">${escapeHTML(msg.source_language?.toUpperCase() || '')} → ${escapeHTML(msg.target_language?.toUpperCase() || '')}</span>
                                 <span class="text-xs text-gray-400">${new Date(msg.timestamp).toLocaleString()}</span>
                             </div>
-                            <p class="text-gray-800 font-medium truncate">${msg.message}</p>
-                            ${msg.translated_message ? `<p class="text-gray-500 text-sm truncate mt-0.5">${msg.translated_message}</p>` : ''}
+                            <p class="text-gray-800 font-medium truncate">${escapeHTML(msg.message)}</p>
+                            ${msg.translated_message ? `<p class="text-gray-500 text-sm truncate mt-0.5">${escapeHTML(msg.translated_message)}</p>` : ''}
                         </div>
                         <button class="text-gray-300 hover:text-red-500 delete-history-item flex-shrink-0" data-id="${msg.id}"><i class="fas fa-times"></i></button>
                     </div>`;
@@ -2125,7 +2133,7 @@
         const n = document.createElement('div');
         n.className = 'varta-notif fixed top-4 right-4 px-5 py-3 rounded-xl shadow-lg z-50 fade-in flex items-center gap-2 text-white text-sm font-medium';
         n.style.background = type === 'error' ? '#ef4444' : 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
-        n.innerHTML = `<i class="fas ${type === 'error' ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i><span>${message}</span>`;
+        n.innerHTML = `<i class="fas ${type === 'error' ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i><span>${escapeHTML(message)}</span>`;
         document.body.appendChild(n);
         setTimeout(() => n.remove(), 3000);
     }

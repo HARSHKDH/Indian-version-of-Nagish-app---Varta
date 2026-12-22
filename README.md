@@ -21,7 +21,7 @@ Communication is a fundamental human right, yet many deaf and mute individuals i
 
 ## Tech Stack
 - **Python 3**
-- **Django 4** – core web framework
+- **Django 5.2** – core web framework
 - **Django Channels** – WebSocket support for real‑time messaging
 - **SQLite** – default development database (can be swapped for PostgreSQL, MySQL, etc.)
 - **HTML/CSS** – front‑end templates located in `varta/templates/varta/`
@@ -40,7 +40,7 @@ Communication is a fundamental human right, yet many deaf and mute individuals i
 ---
 
 ## Installation
-> **Prerequisite:** Python 3.8+ and `pip` must be installed on your system.
+> **Prerequisite:** Python 3.12 and pip.
 
 1. **Clone the repository**
    ```bash
@@ -65,7 +65,7 @@ Communication is a fundamental human right, yet many deaf and mute individuals i
 
 4. **Apply database migrations**
    ```bash
-   python manage.py migrate
+   DJANGO_DEBUG=true python manage.py migrate
    ```
 
 ---
@@ -73,7 +73,7 @@ Communication is a fundamental human right, yet many deaf and mute individuals i
 ## Running the Development Server
 Start the ASGI server (required for WebSocket support) with:
 ```bash
-python manage.py runserver
+DJANGO_DEBUG=true python manage.py runserver
 ```
 The server will be available at `http://127.0.0.1:8000/`.
 
@@ -100,3 +100,12 @@ Contributions are welcome! If you find a bug or want to add a feature, please:
 
 ## License
 This project is licensed under the MIT License. See the `LICENSE` file for details.
+
+## Production hosting
+
+Use a single ASGI service (Daphne) with Python 3.12. Build: `pip install -r requirements.txt`. Start: `sh start.sh`. Set these environment variables through the hosting provider, never in Git:
+- `DJANGO_SECRET_KEY`: a fresh cryptographically random secret.
+- `DJANGO_ALLOWED_HOSTS`: the actual host, or use Render's automatically supplied hostname.
+- `DATABASE_URL`: a persistent PostgreSQL database URL. Production refuses to run without this setting.
+
+The service uses a single-process in-memory channel layer; multiple replicas require a shared layer. Browser speech, gTTS and MyMemory translation depend on external provider/browser availability and quotas. SQLite is development-only; never upload the existing development database or generated audio to production.

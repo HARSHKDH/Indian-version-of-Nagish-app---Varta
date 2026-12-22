@@ -4,13 +4,12 @@ from django.contrib.auth.models import User
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse, FileResponse
-from django.views.decorators.csrf import csrf_exempt
 from django.utils import timezone
 from django.db.models import Count, Q
 import requests
 from gtts import gTTS
 import json
-import os
+from io import BytesIO
 from datetime import datetime, timedelta
 from .models import Conversation, QuickResponse, EmergencyContact, UserSettings
 
@@ -131,10 +130,10 @@ def conversation_view(request):
         })
 
     return render(request, 'varta/conversation.html', {
-        'user_data': json.dumps(user_data),
-        'messages_data': json.dumps(messages_data),
-        'quick_responses_data': json.dumps(quick_responses_data),
-        'emergency_contacts_data': json.dumps(emergency_contacts_data),
+        'user_data': user_data,
+        'messages_data': messages_data,
+        'quick_responses_data': quick_responses_data,
+        'emergency_contacts_data': emergency_contacts_data,
         'today_messages': today_messages,
     })
 
@@ -175,7 +174,6 @@ def detect_language(text):
     except:
         return "en"
 
-@csrf_exempt
 @login_required(login_url='auth')
 def translate_text(request):
     """Translate text between two languages"""
@@ -214,7 +212,6 @@ def translate_text(request):
     except Exception as e:
         return JsonResponse({"error": str(e), "source_lang": source, "translated_text": text}, status=500)
 
-@csrf_exempt
 @login_required(login_url='auth')
 def text_to_speech(request):
     """Convert text into speech audio using gTTS"""
@@ -235,28 +232,22 @@ def text_to_speech(request):
             gtts_lang = base
 
     try:
-        tts = gTTS(text=text, lang=gtts_lang, slow=False)
-        path = f"speech_{request.user.id}.mp3"
-        tts.save(path)
-        response = FileResponse(open(path, "rb"), content_type="audio/mpeg")
-        response['Cache-Control'] = 'no-cache'
+        audio = BytesIO()
+        gTTS(text=text, lang=gtts_lang, slow=False, timeout=10).write_to_fp(audio)
+        audio.seek(0)
+        if not audio.getbuffer().nbytes:
+            raise ValueError("Empty audio")
+        response = FileResponse(audio, content_type="audio/mpeg")
+        response["Cache-Control"] = "no-store"
         return response
-    except Exception as e:
-        # Fallback: try with English if language not supported
-        try:
-            tts = gTTS(text=text, lang='en', slow=False)
-            path = f"speech_{request.user.id}.mp3"
-            tts.save(path)
-            return FileResponse(open(path, "rb"), content_type="audio/mpeg")
-        except Exception as e2:
-            return JsonResponse({"error": str(e2)}, status=500)
+    except Exception:
+        return JsonResponse({"error": "Speech provider unavailable; try browser speech."}, status=502)
 
 
 # ============================
 # CONVERSATION APIs
 # ============================
 
-@csrf_exempt
 @login_required(login_url='auth')
 def save_conversation(request):
     """Save conversation message via AJAX"""
@@ -326,7 +317,6 @@ def get_conversation_history(request):
     
     return JsonResponse({"messages": messages_data, "total": total, "page": page})
 
-@csrf_exempt
 @login_required(login_url='auth')
 def clear_conversation_history(request):
     """Clear all conversation history for the current user"""
@@ -336,7 +326,6 @@ def clear_conversation_history(request):
     
     return JsonResponse({"success": False, "error": "Invalid method"})
 
-@csrf_exempt
 @login_required(login_url='auth')
 def delete_conversation_item(request, item_id):
     """Delete a single conversation item"""
@@ -382,7 +371,6 @@ def list_quick_responses(request):
     } for qr in qrs]
     return JsonResponse({"quick_responses": data})
 
-@csrf_exempt
 @login_required(login_url='auth')
 def create_quick_response(request):
     """Create a new quick response"""
@@ -414,7 +402,6 @@ def create_quick_response(request):
             return JsonResponse({"success": False, "error": str(e)})
     return JsonResponse({"success": False, "error": "Invalid method"})
 
-@csrf_exempt
 @login_required(login_url='auth')
 def delete_quick_response_api(request, response_id):
     """Delete a quick response"""
@@ -427,7 +414,6 @@ def delete_quick_response_api(request, response_id):
             return JsonResponse({"success": False, "error": "Not found"}, status=404)
     return JsonResponse({"success": False, "error": "Invalid method"})
 
-@csrf_exempt
 @login_required(login_url='auth')
 def increment_quick_response(request, response_id):
     """Increment frequency_used counter"""
@@ -458,7 +444,6 @@ def list_emergency_contacts(request):
     } for c in contacts]
     return JsonResponse({"contacts": data})
 
-@csrf_exempt
 @login_required(login_url='auth')
 def create_emergency_contact(request):
     """Create a new emergency contact"""
@@ -489,7 +474,6 @@ def create_emergency_contact(request):
             return JsonResponse({"success": False, "error": str(e)})
     return JsonResponse({"success": False, "error": "Invalid method"})
 
-@csrf_exempt
 @login_required(login_url='auth')
 def delete_emergency_contact(request, contact_id):
     """Delete an emergency contact"""
@@ -522,7 +506,6 @@ def get_settings(request):
         "target_language": settings.target_language,
     })
 
-@csrf_exempt
 @login_required(login_url='auth')
 def update_settings(request):
     """Update user settings"""
@@ -554,7 +537,6 @@ def update_settings(request):
             return JsonResponse({"success": False, "error": str(e)})
     return JsonResponse({"success": False, "error": "Invalid method"})
 
-@csrf_exempt
 @login_required(login_url='auth')
 def update_profile(request):
     """Update user profile (name/email)"""
