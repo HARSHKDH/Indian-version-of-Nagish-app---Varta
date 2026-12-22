@@ -1,52 +1,102 @@
-# Indian-version-of-Nagish-app---Varta
-Varta – India’s Multilingual Chat App  Varta is an innovative chat application designed specifically for India’s rich linguistic diversity. Supporting multiple Indian languages, Varta ensures everyone can communicate effortlessly, breaking down language barriers and making conversations truly inclusive.
-Varta
+# Varta – Multilingual Chat App for India
 
-Varta is an innovative communication app designed for the deaf and mute community in India. It bridges communication gaps by providing a seamless, multilingual, and feature-rich messaging experience, empowering users to connect, express, and share with ease.
+**Varta** is a Django‑based web application that provides a simple chat interface tailored for the deaf and mute community in India. It supports multiple Indian languages, quick‑response shortcuts, and basic user settings, enabling users to communicate efficiently and securely.
 
-Features
+---
 
-Multilingual Support: Communicate comfortably in multiple Indian languages, making it inclusive and accessible.
+## Table of Contents
+- [Why Varta Exists](#why-varta-exists)
+- [Tech Stack](#tech-stack)
+- [Features](#features)
+- [Installation](#installation)
+- [Running the Development Server](#running-the-development-server)
+- [Usage Example](#usage-example)
+- [Contributing](#contributing)
+---
 
-Quick Responses: Save time with pre-defined responses for instant messaging.
+## Why Varta Exists
+Communication is a fundamental human right, yet many deaf and mute individuals in India face barriers due to language diversity and limited accessibility tools. Varta aims to bridge that gap by offering a lightweight, multilingual chat platform that is easy to use and deploy.
 
-Emergency Chat Export: Export important conversations in emergencies or for record-keeping.
+---
 
-User-Friendly Interface: Simple and intuitive design tailored for effortless communication.
+## Tech Stack
+- **Python 3**
+- **Django 4** – core web framework
+- **Django Channels** – WebSocket support for real‑time messaging
+- **SQLite** – default development database (can be swapped for PostgreSQL, MySQL, etc.)
+- **HTML/CSS** – front‑end templates located in `varta/templates/varta/`
+- **ASGI** – asynchronous server gateway interface for handling WebSocket connections
 
-Secure Messaging: Your messages are private and protected.
+---
 
-Additional Tools: Various features to enhance communication and make interaction smooth.
+## Features
+- **Multilingual chat** – messages can be typed in any Indian language supported by the browser.
+- **Quick responses** – pre‑defined short replies that can be inserted with a single click.
+- **User authentication** – simple login/logout flow (see `varta/templates/varta/auth.html`).
+- **Conversation view** – real‑time chat interface powered by Django Channels (`varta/consumer.py`).
+- **User settings** – basic preferences page (`varta/templates/varta/settings.html`).
+- **Exportable conversations** – conversations can be saved/exported for later reference (implementation present in the views).
 
-Why Varta?
+---
 
-Communication is a basic human need, and for deaf and mute individuals, it can often be a challenge. Varta is designed to make messaging easy, fast, and inclusive, ensuring everyone can express themselves freely, regardless of their abilities.
+## Installation
+> **Prerequisite:** Python 3.8+ and `pip` must be installed on your system.
 
-Installation
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/HARSHKDH/Indian-version-of-Nagish-app---Varta.git
+   cd Indian-version-of-Nagish-app---Varta
+   ```
 
+2. **Create a virtual environment** (optional but recommended)
+   ```bash
+   python -m venv venv
+   source venv/bin/activate   # On Windows use `venv\Scripts\activate`
+   ```
 
-Navigate to the project directory:
+3. **Install the required Python packages**
+   ```bash
+   pip install -r requirements.txt
+   ```
+   *If `requirements.txt` is missing, install Django and Channels manually:*
+   ```bash
+   pip install Django channels
+   ```
 
-cd varta
+4. **Apply database migrations**
+   ```bash
+   python manage.py migrate
+   ```
 
+---
 
-Install required packages:
-
-pip install -r requirements.txt
-
-
-Apply migrations:
-
-python manage.py migrate
-
-
-Run the development server:
-
+## Running the Development Server
+Start the ASGI server (required for WebSocket support) with:
+```bash
 python manage.py runserver
+```
+The server will be available at `http://127.0.0.1:8000/`.
 
+---
 
-Open http://127.0.0.1:8000 in your browser to start using Varta.
+## Usage Example
+1. Open your browser and navigate to `http://127.0.0.1:8000/`.
+2. You will be presented with the authentication page. Register or log in.
+3. After logging in, you are taken to the conversation view where you can:
+   - Type messages in any supported language.
+   - Click a quick‑response button to insert a predefined reply.
+   - Access the settings page via the navigation menu.
+4. To stop the server, press `Ctrl+C` in the terminal.
 
-Contributing
+---
 
-We welcome contributions to make Varta even better. Please submit issues, suggest features, or create pull requests. Together, we can make communication accessible to everyone.
+## Contributing
+Contributions are welcome! If you find a bug or want to add a feature, please:
+1. Fork the repository.
+2. Create a new branch for your changes.
+3. Submit a pull request with a clear description of what you changed and why.
+
+---
+
+## License
+This project is licensed under the MIT License. See the `LICENSE` file for details.
