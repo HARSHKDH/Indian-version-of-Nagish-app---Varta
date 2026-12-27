@@ -30,6 +30,16 @@ Communication is a fundamental human right, yet many deaf and mute individuals i
 ---
 
 ## Features
+
+```mermaid
+flowchart LR
+    A[Browser chat and settings] --> B[Django views and auth]
+    A <-->|WebSocket| C[Django Channels / ASGI]
+    B --> D[(Development SQLite or production PostgreSQL)]
+    C --> D
+```
+
+
 - **Multilingual chat** – messages can be typed in any Indian language supported by the browser.
 - **Quick responses** – pre‑defined short replies that can be inserted with a single click.
 - **User authentication** – simple login/logout flow (see `varta/templates/varta/auth.html`).
@@ -60,7 +70,7 @@ Communication is a fundamental human right, yet many deaf and mute individuals i
    ```
    *If `requirements.txt` is missing, install Django and Channels manually:*
    ```bash
-   pip install Django channels
+   pip install Django channels daphne
    ```
 
 4. **Apply database migrations**
@@ -71,7 +81,7 @@ Communication is a fundamental human right, yet many deaf and mute individuals i
 ---
 
 ## Running the Development Server
-Start the ASGI server (required for WebSocket support) with:
+Start the development server (ASGI support is provided by Daphne) with:
 ```bash
 DJANGO_DEBUG=true python manage.py runserver
 ```
@@ -109,3 +119,8 @@ Use a single ASGI service (Daphne) with Python 3.12. Build: `pip install -r requ
 - `DATABASE_URL`: a persistent PostgreSQL database URL. Production refuses to run without this setting.
 
 The service uses a single-process in-memory channel layer; multiple replicas require a shared layer. Browser speech, gTTS and MyMemory translation depend on external provider/browser availability and quotas. SQLite is development-only; never upload the existing development database or generated audio to production.
+
+
+## Accessibility and project verification
+
+The project supports multilingual communication and common accessibility-oriented flows; it is not a certified assistive technology. Use two test accounts to check chat delivery, quick responses and settings. Run `python manage.py check` and `python manage.py test` with `DJANGO_DEBUG=true` locally. The Varta poster was presented at the International Symposia on Data Science and Machine Learning, November 2025.
