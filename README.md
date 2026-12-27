@@ -8,6 +8,12 @@
 
 **Demo scope:** Authentication screen; external speech/translation services require configuration. When a preview job succeeds, its screenshot is available under the workflow run’s Artifacts section.
 
+### Application screenshot
+
+![Varta sign-in screen](docs/screenshots/varta.jpg)
+
+Actual browser capture from [this CI run](https://github.com/HARSHKDH/Indian-version-of-Nagish-app---Varta/actions/runs/52137313630). This captures the sign-in page, not a live communication session.
+
 ### Reproduce locally
 
 Requirements: Python 3.12. Run from the repository root; see the detailed setup below for environment variables and backend configuration.
