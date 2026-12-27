@@ -1,0 +1,40 @@
+name: CI
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DJANGO_DEBUG: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned dependencies
+        working-directory: .
+        run: python -m pip install -r requirements.txt
+      - name: Django system check
+        working-directory: .
+        run: python manage.py check
+      - name: Django tests
+        working-directory: .
+        run: python manage.py test --verbosity 2
+      - name: Capture actual application preview
+        run: |
+          python manage.py migrate --noinput
+          python manage.py runserver 127.0.0.1:8000 --noreload > /tmp/django-preview.log 2>&1 &
+          for i in $(seq 1 30); do curl --fail --silent http://127.0.0.1:8000/auth/ >/dev/null && break; sleep 1; done
+          curl --fail --silent http://127.0.0.1:8000/auth/ >/dev/null
+          npx --yes playwright@1.57.0 install --with-deps chromium
+          npx --yes playwright@1.57.0 screenshot --viewport-size="1440,900" --wait-for-timeout=1500 http://127.0.0.1:8000/auth/ "$RUNNER_TEMP/varta.png"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: varta-screenshot
+          path: ${{ runner.temp }}/varta.png
+          if-no-files-found: error
