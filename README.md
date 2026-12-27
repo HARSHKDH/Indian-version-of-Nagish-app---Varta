@@ -1,5 +1,25 @@
 # Varta – Multilingual Chat App for India
 
+## Quick review
+
+[![CI](https://github.com/HARSHKDH/Indian-version-of-Nagish-app---Varta/actions/workflows/ci.yml/badge.svg)](https://github.com/HARSHKDH/Indian-version-of-Nagish-app---Varta/actions/workflows/ci.yml) · [Workflow results and preview artifacts](https://github.com/HARSHKDH/Indian-version-of-Nagish-app---Varta/actions/workflows/ci.yml) · [Author portfolio](https://harshkdh.github.io/)
+
+**Verification:** Django tests and system checks; authentication, history isolation and mocked communication services.
+
+**Demo scope:** Authentication screen; external speech/translation services require configuration. When a preview job succeeds, its screenshot is available under the workflow run’s Artifacts section.
+
+### Reproduce locally
+
+Requirements: Python 3.12. Run from the repository root; see the detailed setup below for environment variables and backend configuration.
+
+```bash
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py test
+python manage.py runserver
+```
+
+
 **Varta** is a Django‑based web application that provides a simple chat interface tailored for the deaf and mute community in India. It supports multiple Indian languages, quick‑response shortcuts, and basic user settings, enabling users to communicate efficiently and securely.
 
 ---
